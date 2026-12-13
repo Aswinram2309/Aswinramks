@@ -1,8 +1,4 @@
 (() => {
-  var __defProp = Object.defineProperty;
-  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-  var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-
   // node_modules/three/build/three.core.js
   var REVISION = "187";
   var MOUSE = { LEFT: 0, MIDDLE: 1, RIGHT: 2, ROTATE: 0, DOLLY: 1, PAN: 2 };
@@ -717,7 +713,10 @@
      */
     denormalize
   };
-  var _Vector2 = class _Vector2 {
+  var Vector2 = class {
+    static {
+      this.prototype.isVector2 = true;
+    }
     /**
      * Constructs a new 2D vector.
      *
@@ -1324,8 +1323,6 @@
       yield this.y;
     }
   };
-  _Vector2.prototype.isVector2 = true;
-  var Vector2 = _Vector2;
   var Quaternion = class {
     /**
      * Constructs a new quaternion.
@@ -1943,7 +1940,10 @@
       yield this._w;
     }
   };
-  var _Vector3 = class _Vector3 {
+  var Vector3 = class {
+    static {
+      this.prototype.isVector3 = true;
+    }
     /**
      * Constructs a new 3D vector.
      *
@@ -2846,11 +2846,12 @@
       yield this.z;
     }
   };
-  _Vector3.prototype.isVector3 = true;
-  var Vector3 = _Vector3;
   var _vector$c = /* @__PURE__ */ new Vector3();
   var _quaternion$5 = /* @__PURE__ */ new Quaternion();
-  var _Matrix3 = class _Matrix3 {
+  var Matrix3 = class {
+    static {
+      this.prototype.isMatrix3 = true;
+    }
     /**
      * Constructs a new 3x3 matrix. The arguments are supposed to be
      * in row-major order. If no arguments are provided, the constructor
@@ -3332,8 +3333,6 @@
       return new this.constructor().fromArray(this.elements);
     }
   };
-  _Matrix3.prototype.isMatrix3 = true;
-  var Matrix3 = _Matrix3;
   var _m3 = /* @__PURE__ */ new Matrix3();
   var LINEAR_REC709_TO_XYZ = /* @__PURE__ */ new Matrix3().set(
     0.4123908,
@@ -3967,7 +3966,10 @@
   Texture.DEFAULT_IMAGE = null;
   Texture.DEFAULT_MAPPING = UVMapping;
   Texture.DEFAULT_ANISOTROPY = 1;
-  var _Vector4 = class _Vector4 {
+  var Vector4 = class {
+    static {
+      this.prototype.isVector4 = true;
+    }
     /**
      * Constructs a new 4D vector.
      *
@@ -4696,8 +4698,6 @@
       yield this.w;
     }
   };
-  _Vector4.prototype.isVector4 = true;
-  var Vector4 = _Vector4;
   var RenderTarget = class extends EventDispatcher {
     /**
      * Render target options.
@@ -5028,7 +5028,10 @@
       return this;
     }
   };
-  var _Matrix4 = class _Matrix4 {
+  var Matrix4 = class _Matrix4 {
+    static {
+      this.prototype.isMatrix4 = true;
+    }
     /**
      * Constructs a new 4x4 matrix. The arguments are supposed to be
      * in row-major order. If no arguments are provided, the constructor
@@ -6156,8 +6159,6 @@
       return array;
     }
   };
-  _Matrix4.prototype.isMatrix4 = true;
-  var Matrix4 = _Matrix4;
   var _v1$7 = /* @__PURE__ */ new Vector3();
   var _m1$2 = /* @__PURE__ */ new Matrix4();
   var _zero = /* @__PURE__ */ new Vector3(0, 0, 0);
@@ -20761,7 +20762,10 @@
       return new this.constructor().copy(this);
     }
   };
-  var _Matrix2 = class _Matrix2 {
+  var Matrix2 = class {
+    static {
+      this.prototype.isMatrix2 = true;
+    }
     /**
      * Constructs a new 2x2 matrix. The arguments are supposed to be
      * in row-major order. If no arguments are provided, the constructor
@@ -20829,8 +20833,6 @@
       return this;
     }
   };
-  _Matrix2.prototype.isMatrix2 = true;
-  var Matrix2 = _Matrix2;
   var Controls = class extends EventDispatcher {
     /**
      * Constructs a new controls instance.
@@ -34581,145 +34583,47 @@ void main() {
     }
   }
   var HandSceneController = class {
+    container;
+    renderer;
+    scene;
+    camera;
+    controls;
+    isSoftwareGl;
+    reducedMotion;
+    transparent;
+    theme;
+    robotOnLeft;
+    handsGroup;
+    textures;
+    materials;
+    humanHand;
+    roboticHand;
+    auraOrb;
+    envRT;
+    synapseLight;
+    clock = new Clock();
+    frameId = 0;
+    disposed = false;
+    // Interactive & animation states
+    autoCycle = true;
+    manualReach = 0.62;
+    currentReach = 0.62;
+    targetExplode = 0;
+    currentExplode = 0;
+    preset = "hero";
+    userOrbiting = false;
+    pointerNDC = new Vector2(0, 0);
+    dampedPointer = new Vector2(0, 0);
+    pulseWave = 0;
+    touchCooldown = 0;
+    synapseCount = 0;
+    wasTouching = false;
+    lastMetricsEmit = 0;
+    touchBurstTimer = 0;
+    onMetricsUpdate;
+    onContextLost;
+    resizeObserver;
     constructor(options) {
-      __publicField(this, "container");
-      __publicField(this, "renderer");
-      __publicField(this, "scene");
-      __publicField(this, "camera");
-      __publicField(this, "controls");
-      __publicField(this, "isSoftwareGl");
-      __publicField(this, "reducedMotion");
-      __publicField(this, "transparent");
-      __publicField(this, "theme");
-      __publicField(this, "robotOnLeft");
-      __publicField(this, "handsGroup");
-      __publicField(this, "textures");
-      __publicField(this, "materials");
-      __publicField(this, "humanHand");
-      __publicField(this, "roboticHand");
-      __publicField(this, "auraOrb");
-      __publicField(this, "envRT");
-      __publicField(this, "synapseLight");
-      __publicField(this, "clock", new Clock());
-      __publicField(this, "frameId", 0);
-      __publicField(this, "disposed", false);
-      // Interactive & animation states
-      __publicField(this, "autoCycle", true);
-      __publicField(this, "manualReach", 0.62);
-      __publicField(this, "currentReach", 0.62);
-      __publicField(this, "targetExplode", 0);
-      __publicField(this, "currentExplode", 0);
-      __publicField(this, "preset", "hero");
-      __publicField(this, "userOrbiting", false);
-      __publicField(this, "pointerNDC", new Vector2(0, 0));
-      __publicField(this, "dampedPointer", new Vector2(0, 0));
-      __publicField(this, "pulseWave", 0);
-      __publicField(this, "touchCooldown", 0);
-      __publicField(this, "synapseCount", 0);
-      __publicField(this, "wasTouching", false);
-      __publicField(this, "lastMetricsEmit", 0);
-      __publicField(this, "touchBurstTimer", 0);
-      __publicField(this, "onMetricsUpdate");
-      __publicField(this, "onContextLost");
-      __publicField(this, "resizeObserver");
-      __publicField(this, "handleControlStart", () => {
-        if (this.preset === "orbit") {
-          this.userOrbiting = true;
-        }
-      });
-      __publicField(this, "handleContextLost", (e) => {
-        e.preventDefault();
-        this.onContextLost?.(true);
-      });
-      __publicField(this, "handleContextRestored", () => {
-        this.onContextLost?.(false);
-      });
-      __publicField(this, "handlePointerMove", (e) => {
-        const rect = this.container.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) return;
-        const nx = (e.clientX - rect.left) / rect.width * 2 - 1;
-        const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-        this.pointerNDC.set(MathUtils.clamp(nx, -1, 1), MathUtils.clamp(ny, -1, 1));
-      });
-      __publicField(this, "tick", () => {
-        if (this.disposed) return;
-        const delta = Math.min(this.clock.getDelta(), 0.05);
-        const elapsed = this.reducedMotion ? 0 : this.clock.getElapsedTime();
-        let targetReach = this.manualReach;
-        if (this.touchBurstTimer > 0) {
-          this.touchBurstTimer = Math.max(0, this.touchBurstTimer - delta);
-          targetReach = 1;
-        } else if (this.autoCycle && !this.reducedMotion) {
-          const wave = Math.sin(elapsed * 0.65 - 0.5);
-          const shaped = MathUtils.smoothstep(wave, -0.35, 0.92);
-          targetReach = MathUtils.lerp(0.56, 1, shaped);
-        }
-        this.currentReach = MathUtils.damp(this.currentReach, targetReach, 4.2, delta);
-        this.currentExplode = MathUtils.damp(this.currentExplode, this.targetExplode, 5.5, delta);
-        this.dampedPointer.x = MathUtils.damp(this.dampedPointer.x, this.pointerNDC.x, 4, delta);
-        this.dampedPointer.y = MathUtils.damp(this.dampedPointer.y, this.pointerNDC.y, 4, delta);
-        const isTouching = this.currentReach >= 0.965;
-        if (isTouching && !this.wasTouching && this.touchCooldown <= 0) {
-          this.pulseWave = 0.01;
-          this.touchCooldown = 1.2;
-          this.synapseCount += 1;
-        }
-        this.wasTouching = isTouching;
-        this.touchCooldown = Math.max(0, this.touchCooldown - delta);
-        if (this.pulseWave > 0) {
-          this.pulseWave += delta * 0.85;
-          if (this.pulseWave >= 1) {
-            this.pulseWave = 0;
-          }
-        }
-        const contactIntensity = Math.pow(Math.max(0, (this.currentReach - 0.82) / 0.18), 1.6);
-        this.humanHand.updatePose(elapsed, this.currentReach, contactIntensity);
-        this.roboticHand.updatePose(elapsed, this.currentReach, contactIntensity, this.currentExplode);
-        this.humanHand.root.updateMatrixWorld(true);
-        this.roboticHand.root.updateMatrixWorld(true);
-        this.humanHand.indexTipAnchor.getWorldPosition(_humanTipWorld);
-        this.roboticHand.indexTipAnchor.getWorldPosition(_robotTipWorld);
-        _contactMid.addVectors(_humanTipWorld, _robotTipWorld).multiplyScalar(0.5);
-        const tipDist = _humanTipWorld.distanceTo(_robotTipWorld);
-        this.auraOrb.update(elapsed, _contactMid, this.currentReach, this.pulseWave, this.dampedPointer);
-        this.synapseLight.position.copy(_contactMid);
-        this.synapseLight.intensity = contactIntensity * 2.6 + (this.pulseWave > 0 ? (1 - this.pulseWave) * 2.8 : 0);
-        if (this.preset !== "orbit" || !this.userOrbiting) {
-          const cfg = this.preset === "orbit" ? CAMERA_PRESETS.hero : CAMERA_PRESETS[this.preset];
-          const parallaxScale = this.preset === "hero" && !this.reducedMotion ? 0.24 : 0.08;
-          _targetCamPos.set(
-            cfg.pos[0] + this.dampedPointer.x * parallaxScale,
-            cfg.pos[1] + this.dampedPointer.y * parallaxScale * 0.65,
-            cfg.pos[2]
-          );
-          _targetLookAt.set(cfg.target[0], cfg.target[1], cfg.target[2]);
-          this.camera.position.x = MathUtils.damp(this.camera.position.x, _targetCamPos.x, 4.5, delta);
-          this.camera.position.y = MathUtils.damp(this.camera.position.y, _targetCamPos.y, 4.5, delta);
-          this.camera.position.z = MathUtils.damp(this.camera.position.z, _targetCamPos.z, 4.5, delta);
-          _currentLookAt.x = MathUtils.damp(_currentLookAt.x, _targetLookAt.x, 5, delta);
-          _currentLookAt.y = MathUtils.damp(_currentLookAt.y, _targetLookAt.y, 5, delta);
-          _currentLookAt.z = MathUtils.damp(_currentLookAt.z, _targetLookAt.z, 5, delta);
-          this.camera.lookAt(_currentLookAt);
-          this.controls.target.copy(_currentLookAt);
-        } else {
-          this.controls.update();
-        }
-        if (this.onMetricsUpdate && elapsed - this.lastMetricsEmit > 0.065) {
-          this.lastMetricsEmit = elapsed;
-          this.onMetricsUpdate({
-            proximity: this.currentReach,
-            tipDistanceMm: Math.max(0, Math.round(tipDist * 145) / 10),
-            synapseCount: this.synapseCount,
-            isTouching
-          });
-        }
-        this.renderer.render(this.scene, this.camera);
-        if (this.isSoftwareGl) {
-          this.afterDraw(this.tick);
-        } else {
-          this.frameId = requestAnimationFrame(this.tick);
-        }
-      });
       this.container = options.container;
       this.onMetricsUpdate = options.onMetricsUpdate;
       this.onContextLost = options.onContextLost;
@@ -34754,6 +34658,7 @@ void main() {
       }
       this.camera = new PerspectiveCamera(36, width / height, 0.1, 60);
       this.camera.position.set(0, 0.14, 7.6);
+      this.handleResize();
       const pmremGenerator = new PMREMGenerator(this.renderer);
       this.envRT = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
       this.scene.environment = this.envRT.texture;
@@ -34821,12 +34726,34 @@ void main() {
       }
       this.tick();
     }
+    handleControlStart = () => {
+      if (this.preset === "orbit") {
+        this.userOrbiting = true;
+      }
+    };
+    handleContextLost = (e) => {
+      e.preventDefault();
+      this.onContextLost?.(true);
+    };
+    handleContextRestored = () => {
+      this.onContextLost?.(false);
+    };
+    handlePointerMove = (e) => {
+      const rect = this.container.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const nx = (e.clientX - rect.left) / rect.width * 2 - 1;
+      const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      this.pointerNDC.set(MathUtils.clamp(nx, -1, 1), MathUtils.clamp(ny, -1, 1));
+    };
     handleResize() {
       if (this.disposed) return;
       const width = Math.max(1, this.container.clientWidth);
       const height = Math.max(1, this.container.clientHeight);
-      this.camera.aspect = width / height;
-      this.camera.fov = width < 768 ? 48 : width < 1024 ? 41 : 36;
+      const aspect2 = width / height;
+      this.camera.aspect = aspect2;
+      const baseFov = width < 768 ? 50 : width < 1024 ? 41 : 36;
+      const portraitBoost = aspect2 < 0.9 ? Math.min(22, (0.9 / Math.max(aspect2, 0.42) - 1) * 28) : 0;
+      this.camera.fov = Math.min(72, baseFov + portraitBoost);
       this.camera.updateProjectionMatrix();
       this.renderer.setSize(width, height);
     }
@@ -34868,6 +34795,86 @@ void main() {
       };
       this.frameId = window.setTimeout(poll, 5);
     }
+    tick = () => {
+      if (this.disposed) return;
+      const delta = Math.min(this.clock.getDelta(), 0.05);
+      const elapsed = this.reducedMotion ? 0 : this.clock.getElapsedTime();
+      let targetReach = this.manualReach;
+      if (this.touchBurstTimer > 0) {
+        this.touchBurstTimer = Math.max(0, this.touchBurstTimer - delta);
+        targetReach = 1;
+      } else if (this.autoCycle && !this.reducedMotion) {
+        const wave = Math.sin(elapsed * 0.65 - 0.5);
+        const shaped = MathUtils.smoothstep(wave, -0.35, 0.92);
+        targetReach = MathUtils.lerp(0.56, 1, shaped);
+      }
+      this.currentReach = MathUtils.damp(this.currentReach, targetReach, 4.2, delta);
+      this.currentExplode = MathUtils.damp(this.currentExplode, this.targetExplode, 5.5, delta);
+      this.dampedPointer.x = MathUtils.damp(this.dampedPointer.x, this.pointerNDC.x, 4, delta);
+      this.dampedPointer.y = MathUtils.damp(this.dampedPointer.y, this.pointerNDC.y, 4, delta);
+      const isTouching = this.currentReach >= 0.965;
+      if (isTouching && !this.wasTouching && this.touchCooldown <= 0) {
+        this.pulseWave = 0.01;
+        this.touchCooldown = 1.2;
+        this.synapseCount += 1;
+      }
+      this.wasTouching = isTouching;
+      this.touchCooldown = Math.max(0, this.touchCooldown - delta);
+      if (this.pulseWave > 0) {
+        this.pulseWave += delta * 0.85;
+        if (this.pulseWave >= 1) {
+          this.pulseWave = 0;
+        }
+      }
+      const contactIntensity = Math.pow(Math.max(0, (this.currentReach - 0.82) / 0.18), 1.6);
+      this.humanHand.updatePose(elapsed, this.currentReach, contactIntensity);
+      this.roboticHand.updatePose(elapsed, this.currentReach, contactIntensity, this.currentExplode);
+      this.humanHand.root.updateMatrixWorld(true);
+      this.roboticHand.root.updateMatrixWorld(true);
+      this.humanHand.indexTipAnchor.getWorldPosition(_humanTipWorld);
+      this.roboticHand.indexTipAnchor.getWorldPosition(_robotTipWorld);
+      _contactMid.addVectors(_humanTipWorld, _robotTipWorld).multiplyScalar(0.5);
+      const tipDist = _humanTipWorld.distanceTo(_robotTipWorld);
+      this.auraOrb.update(elapsed, _contactMid, this.currentReach, this.pulseWave, this.dampedPointer);
+      this.synapseLight.position.copy(_contactMid);
+      this.synapseLight.intensity = contactIntensity * 2.6 + (this.pulseWave > 0 ? (1 - this.pulseWave) * 2.8 : 0);
+      if (this.preset !== "orbit" || !this.userOrbiting) {
+        const cfg = this.preset === "orbit" ? CAMERA_PRESETS.hero : CAMERA_PRESETS[this.preset];
+        const parallaxScale = this.preset === "hero" && !this.reducedMotion ? 0.24 : 0.08;
+        const mobileZOffset = this.preset === "hero" && this.camera.aspect < 0.85 ? 1.8 : 0;
+        _targetCamPos.set(
+          cfg.pos[0] + this.dampedPointer.x * parallaxScale,
+          cfg.pos[1] + this.dampedPointer.y * parallaxScale * 0.65,
+          cfg.pos[2] + mobileZOffset
+        );
+        _targetLookAt.set(cfg.target[0], cfg.target[1], cfg.target[2]);
+        this.camera.position.x = MathUtils.damp(this.camera.position.x, _targetCamPos.x, 4.5, delta);
+        this.camera.position.y = MathUtils.damp(this.camera.position.y, _targetCamPos.y, 4.5, delta);
+        this.camera.position.z = MathUtils.damp(this.camera.position.z, _targetCamPos.z, 4.5, delta);
+        _currentLookAt.x = MathUtils.damp(_currentLookAt.x, _targetLookAt.x, 5, delta);
+        _currentLookAt.y = MathUtils.damp(_currentLookAt.y, _targetLookAt.y, 5, delta);
+        _currentLookAt.z = MathUtils.damp(_currentLookAt.z, _targetLookAt.z, 5, delta);
+        this.camera.lookAt(_currentLookAt);
+        this.controls.target.copy(_currentLookAt);
+      } else {
+        this.controls.update();
+      }
+      if (this.onMetricsUpdate && elapsed - this.lastMetricsEmit > 0.065) {
+        this.lastMetricsEmit = elapsed;
+        this.onMetricsUpdate({
+          proximity: this.currentReach,
+          tipDistanceMm: Math.max(0, Math.round(tipDist * 145) / 10),
+          synapseCount: this.synapseCount,
+          isTouching
+        });
+      }
+      this.renderer.render(this.scene, this.camera);
+      if (this.isSoftwareGl) {
+        this.afterDraw(this.tick);
+      } else {
+        this.frameId = requestAnimationFrame(this.tick);
+      }
+    };
     setFlipSides(robotOnLeft) {
       this.robotOnLeft = robotOnLeft;
       if (this.handsGroup) {

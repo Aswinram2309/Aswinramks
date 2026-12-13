@@ -717,7 +717,10 @@
   const workCards = document.querySelectorAll('.work-showcase-card');
   const worksGrid = document.getElementById('worksCardsGrid');
 
+  const supportsHoverTilt = typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   workCards.forEach(card => {
+    if (!supportsHoverTilt) return;
     const glare = card.querySelector('.card-glare-sheen');
     let currentX = 0, currentY = 0;
     let targetX = 0, targetY = 0;

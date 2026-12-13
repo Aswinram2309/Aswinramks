@@ -141,6 +141,7 @@ export class HandSceneController {
 
     this.camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 60);
     this.camera.position.set(0, 0.14, 7.6);
+    this.handleResize();
 
     // Studio Environment Reflection (mandatory on all devices)
     const pmremGenerator = new THREE.PMREMGenerator(this.renderer);
@@ -256,9 +257,12 @@ export class HandSceneController {
     if (this.disposed) return;
     const width = Math.max(1, this.container.clientWidth);
     const height = Math.max(1, this.container.clientHeight);
-    this.camera.aspect = width / height;
-    // Widen FOV slightly on narrow viewports so both hands stay gracefully framed
-    this.camera.fov = width < 768 ? 48 : width < 1024 ? 41 : 36;
+    const aspect = width / height;
+    this.camera.aspect = aspect;
+    // Widen FOV on narrow/portrait viewports so both hands stay gracefully framed
+    const baseFov = width < 768 ? 50 : width < 1024 ? 41 : 36;
+    const portraitBoost = aspect < 0.9 ? Math.min(22, (0.9 / Math.max(aspect, 0.42) - 1) * 28) : 0;
+    this.camera.fov = Math.min(72, baseFov + portraitBoost);
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
   }
@@ -371,10 +375,11 @@ export class HandSceneController {
     if (this.preset !== 'orbit' || !this.userOrbiting) {
       const cfg = this.preset === 'orbit' ? CAMERA_PRESETS.hero : CAMERA_PRESETS[this.preset];
       const parallaxScale = this.preset === 'hero' && !this.reducedMotion ? 0.24 : 0.08;
+      const mobileZOffset = this.preset === 'hero' && this.camera.aspect < 0.85 ? 1.8 : 0;
       _targetCamPos.set(
         cfg.pos[0] + this.dampedPointer.x * parallaxScale,
         cfg.pos[1] + this.dampedPointer.y * parallaxScale * 0.65,
-        cfg.pos[2]
+        cfg.pos[2] + mobileZOffset
       );
       _targetLookAt.set(cfg.target[0], cfg.target[1], cfg.target[2]);
 
