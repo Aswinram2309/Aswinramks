@@ -1,0 +1,12 @@
+{
+  "$schema": "https://jsrepo.dev/schema.json",
+  "repos": [
+    "https://reactbits.dev/r"
+  ],
+  "paths": {
+    "component": "./src/components",
+    "lib": "./src/lib",
+    "hook": "./src/hooks",
+    "ui": "./src/components/ui"
+  }
+}

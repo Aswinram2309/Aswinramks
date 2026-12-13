@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aswin Ram — Full-Stack Developer &amp; Creative Technologist</title>
+  <meta name="description"
+    content="Portfolio of Aswin Ram — Full-Stack Developer specializing in Next.js, React, Supabase, Tailwind CSS, Razorpay integrations, and interactive 3D web experiences.">
+  <meta name="theme-color" content="#f8f9fc">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="light">
+
+  <!-- AMBIENT ATMOSPHERIC BACKGROUND -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-sculpture"></div>
+    <div class="ambient-glow orb-1"></div>
+    <div class="ambient-glow orb-2"></div>
+  </div>
+
+  <!-- FLOATING ULTRA-MINIMAL TOP NAVIGATION -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-brand">
+      <a href="#heroTrack" class="brand-link" aria-label="Aswin Ram Home">
+        <svg class="brand-logo" width="32" height="22" viewBox="0 0 34 24" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 20L12 4L20 20M7.5 14H16.5M22 20V4H27.5C30 4 31.5 5.6 31.5 8C31.5 10.4 30 12 27.5 12H22M27.5 12L31.5 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <span class="brand-name">ASWIN RAM</span>
+      </a>
+    </div>
+
+    <nav class="nav-center">
+      <button class="pill-btn menu-toggle-btn" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+        <span class="pill-icon">+</span>
+        <span class="pill-text">Menu</span>
+      </button>
+      <div class="nav-badges desktop-only">
+        <span class="nav-badge">Full-Stack Developer</span>
+        <span class="nav-badge">Next.js • Supabase • Unity</span>
+      </div>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="soundToggle" aria-label="Toggle ambient audio synthesis" title="Experience Sound">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+      <button class="pill-btn cta-pill" id="launchProjectBtn">
+        <span class="cta-glyph">✦</span>
+        <span>Hire Me</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SLIDE-OUT NAVIGATION DRAWER -->
+  <div class="menu-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="menu-drawer-inner">
+      <div class="drawer-header">
+        <span class="drawer-brand">ASWIN RAM // PORTFOLIO INDEX</span>
+        <button class="drawer-close" id="drawerClose" aria-label="Close navigation">&times;</button>
+      </div>
+      <div class="drawer-grid">
+        <div class="drawer-col">
+          <span class="drawer-section-title">FEATURED WORK &amp; STACK</span>
+          <ul class="drawer-links">
+            <li><a href="#showcase" class="drawer-link" data-index="0"><span class="link-num">01</span> ZyroWear E-Commerce</a></li>
+            <li><a href="#showcase" class="drawer-link" data-index="1"><span class="link-num">02</span> VCUBE Studio Prototype</a></li>
+            <li><a href="#showcase" class="drawer-link" data-index="2"><span class="link-num">03</span> Admin &amp; Payment Systems</a></li>
+            <li><a href="#showcase" class="drawer-link" data-index="3"><span class="link-num">04</span> Frontend &amp; 3D Motion</a></li>
+            <li><a href="#showcase" class="drawer-link" data-index="4"><span class="link-num">05</span> Supabase &amp; Cloud Backend</a></li>
+          </ul>
+        </div>
+        <div class="drawer-col">
+          <span class="drawer-section-title">SECTIONS</span>
+          <ul class="drawer-links">
+            <li><a href="#heroTrack" class="drawer-link">01 // Intro &amp; 3D Reach</a></li>
+            <li><a href="#tunnel" class="drawer-link">02 // Kinetic Corridor</a></li>
+            <li><a href="#showcase" class="drawer-link">03 // Featured Stack</a></li>
+            <li><a href="#works" class="drawer-link">04 // Selected Projects</a></li>
+            <li><a href="#calculator" class="drawer-link">05 // Project Estimator</a></li>
+            <li><a href="#contact" class="drawer-link">06 // Direct Contact</a></li>
+          </ul>
+        </div>
+        <div class="drawer-col drawer-status-col">
+          <span class="drawer-section-title">AVAILABILITY</span>
+          <div class="status-indicator">
+            <span class="status-dot pulsing"></span>
+            <span>Open for Projects &amp; Collaborations</span>
+          </div>
+          <p class="drawer-note">B.E. CSE (AI &amp; ML) student &amp; Full-Stack Developer building Next.js, Supabase, and Razorpay web apps, plus Unity &amp; C# game design.</p>
+          <div class="drawer-contact-quick">
+            <span class="drawer-label">DIRECT CONTACT</span>
+            <button class="copy-email-btn" data-email="aswinramks77@gmail.com">
+              <span>aswinramks77@gmail.com</span>
+              <span class="copy-hint">(Click to copy)</span>
+            </button>
+            <a href="tel:+919952240817" class="copy-email-btn" style="margin-top: 8px;">
+              <span>+91 9952240817</span>
+              <span class="copy-hint">(Call / WhatsApp)</span>
+            </a>
+            <a href="https://aswinram.vercel.app/" target="_blank" rel="noopener noreferrer" class="copy-email-btn" style="margin-top: 8px;">
+              <span>Game Design Portfolio</span>
+              <span class="copy-hint">(aswinram.vercel.app ↗)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SCROLL EXPERIENCE -->
+  <main class="main-experience">
+
+    <!-- ======================================================================
+         SECTION 1: HERO — HUMAN MEETS AI (FULLSCREEN BACKGROUND CONVERGENCE)
+         Full-bleed edge-to-edge artwork background interpolating 4 HD stages:
+         01: 0% Scroll  — Full artwork, robot and human separated.
+         02: 30% Scroll — Both gradually approach each other.
+         03: 60% Scroll — Fingers almost touch, golden light starts appearing.
+         04: 100% Scroll— Fingers touch with a cinematic golden convergence effect.
+         NO container box, NO card borders, authentic full background!
+         ====================================================================== -->
+    <section class="scroll-track-hero" id="heroTrack">
+      <div class="hero-sticky-viewport" id="heroViewport">
+
+        <!-- 3D Interactive Cybernetic Hands Mount (Three.js WebGL NeuralKinetics) -->
+        <div class="hero-hands-3d-mount" id="hands3dMount" role="region" aria-label="Interactive 3D Robotic and Human Hands Scene"></div>
+
+        <!-- Atmospheric Dark Vignette Overlay -->
+        <!-- Atmospheric Studio Vignette Overlay -->
+        <div class="hero-atmosphere-vignette" aria-hidden="true"></div>
+
+        <!-- Seamless Dark Iris Portal Transition into Section 2 -->
+        <div class="hero-to-tunnel-portal" id="heroPortal" aria-hidden="true"></div>
+
+        <!-- Overlaid Center Typography (Directly on Top of Background Artwork) -->
+        <div class="hero-headline-overlay">
+          <div class="hero-eyebrow-tag">FULL-STACK DEVELOPER &amp; CREATIVE TECHNOLOGIST</div>
+          <h1 class="hero-title">
+            <span class="title-main">ASWIN RAM</span>
+            <span class="title-sub">Engineering products that feel</span>
+          </h1>
+        </div>
+
+        <!-- Hero Bottom HUD -->
+        <div class="hero-bottom-grid">
+          <div class="hero-meta-col">
+            <span class="meta-label">PORTFOLIO // INTERACTIVE 3D</span>
+            <p class="meta-text">Full-stack Next.js, React, Supabase &amp; Razorpay systems—alongside Unity &amp; C# game development.</p>
+          </div>
+
+          <div class="hero-scroll-prompt">
+            <div class="scroll-mouse-icon">
+              <div class="scroll-wheel-dot"></div>
+            </div>
+          </div>
+
+          <div class="hero-pills-col">
+            <button class="nav-jump-pill" data-jump="ecommerce">ZyroWear</button>
+            <button class="nav-jump-pill" data-jump="portfolio">VCUBE</button>
+            <button class="nav-jump-pill" data-jump="college">Admin &amp; Auth</button>
+            <button class="nav-jump-pill" data-jump="ai">Full-Stack</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: TYPOGRAPHY SECTION — SCROLL-TRIGGERED TEXT TRANSFORMATION
+         ASWIN RAM -> FULL-STACK DEV -> GAME DEV
+         Inside a full-bleed 3D Cyberspace Warp Tunnel (Strictly scroll-controlled)
+         ====================================================================== -->
+    <section class="scroll-track-tunnel" id="tunnel">
+      <div class="tunnel-sticky-viewport" id="tunnelViewport">
+
+        <!-- 3D Warp Perspective Canvas (Camera scrubs with scroll) -->
+        <canvas class="tunnel-canvas" id="tunnelCanvas" aria-hidden="true"></canvas>
+
+        <!-- Dynamic Typography Stage -->
+        <div class="tunnel-words-stage" id="tunnelWordsStage">
+          <div class="tunnel-word-container">
+            <h2 class="cinematic-word word-1" id="wordUrNiche">ASWIN RAM</h2>
+            <h2 class="cinematic-word word-2" id="wordEngineering">FULL-STACK DEV</h2>
+            <h2 class="cinematic-word word-3" id="wordInnovation">GAME DEV</h2>
+          </div>
+        </div>
+
+        <!-- Manifesto Footer in Tunnel -->
+        <div class="tunnel-bottom-bar">
+          <div class="tunnel-progress-track">
+            <div class="tunnel-progress-fill" id="tunnelProgressFill"></div>
+          </div>
+          <p class="tunnel-manifesto-text">
+            I design and engineer end-to-end web products and interactive worlds—from live Razorpay e-commerce platforms to Unity games.
+          </p>
+        </div>
+
+        <!-- Seamless Light Studio Portal Transition into Section 3 -->
+        <div class="tunnel-to-iso-portal" id="tunnelPortal" aria-hidden="true"></div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: ISOMETRIC STACK — SEQUENTIAL SCROLL ANIMATION
+         Layered 3D cards glide into position one-by-one as user scrolls
+         ====================================================================== -->
+    <section class="scroll-track-isometric" id="showcase">
+      <div class="isometric-sticky-viewport" id="isoViewport">
+
+        <div class="iso-layout-container">
+
+          <!-- Left Column: The 3D Perspective Isometric Deck -->
+          <div class="iso-3d-stage">
+            <div class="iso-deck-rig" id="isoDeckRig">
+
+              <!-- Card 1: ZyroWear Full-Stack E-Commerce -->
+              <div class="iso-stack-card card-1" id="isoCard1" data-index="0" tabindex="0">
+                <div class="card-glass-specular"></div>
+                <img src="assets/images/project-zyrowear.jpg" alt="ZyroWear Full-Stack E-Commerce Platform" class="iso-card-img">
+                <div class="iso-card-body">
+                  <span class="iso-card-num">PROJECT 01 // LIVE E-COMMERCE</span>
+                  <h3 class="iso-card-title">ZyroWear Store &amp; Admin</h3>
+                  <p class="iso-card-text">End-to-end e-commerce storefront, custom admin dashboard, Razorpay payments, and automated order emails.</p>
+                  <div class="iso-card-tags">
+                    <span>Next.js</span>
+                    <span>Supabase</span>
+                    <span>Razorpay</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2: VCUBE Construction & Interiors Prototype -->
+              <div class="iso-stack-card card-2" id="isoCard2" data-index="1" tabindex="0">
+                <div class="card-glass-specular"></div>
+                <img src="assets/images/project-vcube.png" alt="VCUBE Architecture and Interiors Website" class="iso-card-img">
+                <div class="iso-card-body">
+                  <span class="iso-card-num">PROJECT 02 // STUDIO PROTOTYPE</span>
+                  <h3 class="iso-card-title">VCUBE Architecture &amp; Interiors</h3>
+                  <p class="iso-card-text">Modern architectural, interior design, and Vastu consultation studio website prototype built with Next.js.</p>
+                  <div class="iso-card-tags">
+                    <span>Next.js</span>
+                    <span>React.js</span>
+                    <span>Tailwind CSS</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 3: Admin Dashboards & Inventory Systems -->
+              <div class="iso-stack-card card-3" id="isoCard3" data-index="2" tabindex="0">
+                <div class="card-glass-specular"></div>
+                <img src="assets/images/card-college.jpg" alt="Custom Admin Dashboard Architecture" class="iso-card-img">
+                <div class="iso-card-body">
+                  <span class="iso-card-num">CAPABILITY 03</span>
+                  <h3 class="iso-card-title">Admin &amp; Operations Panels</h3>
+                  <p class="iso-card-text">Custom product, offer, stock, and order management dashboards with real-time database sync.</p>
+                  <div class="iso-card-tags">
+                    <span>React.js</span>
+                    <span>Supabase</span>
+                    <span>RBAC</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 4: Payment & Email Automation -->
+              <div class="iso-stack-card card-4" id="isoCard4" data-index="3" tabindex="0">
+                <div class="card-glass-specular"></div>
+                <img src="assets/images/card-ai.jpg" alt="Payment Gateway and Automation" class="iso-card-img">
+                <div class="iso-card-body">
+                  <span class="iso-card-num">CAPABILITY 04</span>
+                  <h3 class="iso-card-title">Payments &amp; Automations</h3>
+                  <p class="iso-card-text">Razorpay checkout integration, verified webhooks, and instant customer &amp; owner email notifications.</p>
+                  <div class="iso-card-tags">
+                    <span>Razorpay</span>
+                    <span>Webhooks</span>
+                    <span>Email API</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 5: Full-Stack Web Engineering -->
+              <div class="iso-stack-card card-5" id="isoCard5" data-index="4" tabindex="0">
+                <div class="card-glass-specular"></div>
+                <img src="assets/images/card-fullstack.jpg" alt="Fullstack Cloud Architecture" class="iso-card-img">
+                <div class="iso-card-body">
+                  <span class="iso-card-num">CAPABILITY 05</span>
+                  <h3 class="iso-card-title">Full-Stack Web Apps</h3>
+                  <p class="iso-card-text">Responsive Tailwind CSS interfaces paired with Next.js backend routes and cloud deployments.</p>
+                  <div class="iso-card-tags">
+                    <span>Next.js</span>
+                    <span>Tailwind</span>
+                    <span>Vercel</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive HUD Information Cockpit -->
+          <div class="iso-hud-cockpit">
+            <div class="hud-header">
+              <span class="hud-eyebrow">FEATURED WORK &amp; STACK</span>
+              <h2 class="hud-heading">Built end-to-end</h2>
+              <div class="hud-layer-badge">
+                <span class="hud-badge-pulse"></span>
+                <span id="hudLayerNumber">LAYER 01 / 05</span>
+              </div>
+            </div>
+
+            <div class="hud-body" id="hudBody">
+              <h3 class="hud-active-title" id="hudTitle">ZyroWear – Full-Stack E-Commerce</h3>
+              <p class="hud-active-desc" id="hudDesc">
+                Independently designed and developed end-to-end live e-commerce platform with a custom admin dashboard, Razorpay payments, and automated order emails.
+              </p>
+
+              <div class="hud-deliverables-box">
+                <span class="hud-sub-label">KEY HIGHLIGHTS</span>
+                <ul class="hud-deliverables-list" id="hudDeliverables">
+                  <li>✓ Storefront + Custom Admin Dashboard</li>
+                  <li>✓ Product, Offer, Stock &amp; Order Management</li>
+                  <li>✓ Razorpay Online Payment Gateway</li>
+                  <li>✓ Customer &amp; Owner Order Email Alerts</li>
+                </ul>
+              </div>
+
+              <div class="hud-actions-row">
+                <button class="pill-btn hud-inspect-btn" id="hudInspectBtn">
+                  <span>Inspect Project</span>
+                  <span class="arrow">→</span>
+                </button>
+                <div class="hud-progress-indicators">
+                  <span class="dot-pip active" data-step="0"></span>
+                  <span class="dot-pip" data-step="1"></span>
+                  <span class="dot-pip" data-step="2"></span>
+                  <span class="dot-pip" data-step="3"></span>
+                  <span class="dot-pip" data-step="4"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: GIANT KINETIC MARQUEE & FILTERABLE WORKS GRID
+         ====================================================================== -->
+    <section class="section-works" id="works">
+
+      <!-- Full-Width Kinetic Marquee Running Edge-to-Edge -->
+      <div class="giant-marquee-banner" aria-hidden="true">
+        <div class="marquee-inner-track">
+          <span class="marquee-word ink-bold">ASWIN RAM</span>
+          <span class="marquee-word ink-outline">Full-Stack Developer</span>
+          <span class="marquee-word ink-bold">Next.js &amp; Supabase</span>
+          <span class="marquee-word ink-outline">ASWIN RAM</span>
+          <span class="marquee-word ink-bold">Product Engineering</span>
+          <!-- Repeat for infinite stream -->
+          <span class="marquee-word ink-bold">ASWIN RAM</span>
+          <span class="marquee-word ink-outline">Full-Stack Developer</span>
+          <span class="marquee-word ink-bold">Next.js &amp; Supabase</span>
+          <span class="marquee-word ink-outline">ASWIN RAM</span>
+          <span class="marquee-word ink-bold">Product Engineering</span>
+        </div>
+      </div>
+
+      <div class="content-wrapper">
+
+        <!-- Filter Bar -->
+        <div class="works-control-bar">
+          <p class="works-lead-copy">
+            Selected live deployments and prototypes engineered end-to-end—covering frontend architecture, backend APIs, Supabase databases, payment gateways, and automated notifications. Also building Unity &amp; C# games (LOOM, The Fifth) — <a href="https://aswinram.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-portfolio-link">Game Design Portfolio ↗</a>
+          </p>
+
+          <div class="works-filter-pills">
+            <button class="filter-pill active" data-category="all">All Projects</button>
+            <button class="filter-pill" data-category="ecommerce">E-Commerce</button>
+            <button class="filter-pill" data-category="prototype">Prototypes</button>
+          </div>
+        </div>
+
+        <!-- Filterable Grid -->
+        <div class="works-cards-grid" id="worksCardsGrid">
+
+          <!-- Work 1: ZyroWear -->
+          <article class="work-showcase-card" data-category="ecommerce">
+            <div class="card-glare-sheen"></div>
+            <div class="work-media-box">
+              <img src="assets/images/project-zyrowear.jpg" alt="ZyroWear Full-Stack E-Commerce Platform">
+              <span class="work-category-badge">Live E-Commerce</span>
+            </div>
+            <div class="work-info-box">
+              <div class="work-header-line">
+                <h3 class="work-title">ZyroWear – Full-Stack E-Commerce Platform</h3>
+                <span class="work-metric-pill">Live Production</span>
+              </div>
+              <p class="work-description">
+                Independently built end-to-end e-commerce storefront with a custom admin dashboard (product, offer, stock &amp; order management), Razorpay online payment gateway, and automated email notifications for customers and the store owner.
+              </p>
+              <div class="work-tech-tags">
+                <span>Next.js</span>
+                <span>React.js</span>
+                <span>Supabase</span>
+                <span>Tailwind CSS</span>
+                <span>Razorpay</span>
+              </div>
+              <div class="work-card-actions">
+                <a href="https://www.zyrowearonline.in/" target="_blank" rel="noopener noreferrer" class="work-live-link">
+                  <span>Visit Live Website</span>
+                  <span>↗</span>
+                </a>
+                <button class="work-detail-btn open-blueprint-btn" data-layer="0">Full Breakdown</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Work 2: VCUBE Prototype -->
+          <article class="work-showcase-card" data-category="prototype">
+            <div class="card-glare-sheen"></div>
+            <div class="work-media-box">
+              <img src="assets/images/project-vcube.png" alt="VCUBE Architecture and Interiors Prototype">
+              <span class="work-category-badge">Web Prototype</span>
+            </div>
+            <div class="work-info-box">
+              <div class="work-header-line">
+                <h3 class="work-title">VCUBE – Architecture, Interiors &amp; Vastu Studio</h3>
+                <span class="work-metric-pill">Live Prototype</span>
+              </div>
+              <p class="work-description">
+                Responsive web prototype crafted for an architectural, interior design, construction, and Vastu consultation studio—featuring editorial project showcases, service breakdowns, and clean responsive typography.
+              </p>
+              <div class="work-tech-tags">
+                <span>Next.js</span>
+                <span>React.js</span>
+                <span>Tailwind CSS</span>
+                <span>Responsive UI</span>
+              </div>
+              <div class="work-card-actions">
+                <a href="https://vcube-eight.vercel.app/" target="_blank" rel="noopener noreferrer" class="work-live-link">
+                  <span>View Live Prototype</span>
+                  <span>↗</span>
+                </a>
+                <button class="work-detail-btn open-blueprint-btn" data-layer="1">Full Breakdown</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7: SPRINT PLANNING & INTERACTIVE ESTIMATOR
+         ====================================================================== -->
+    <section class="section-estimator" id="calculator">
+      <div class="content-wrapper">
+
+        <div class="estimator-header">
+          <span class="section-eyebrow">PROJECT PLANNING</span>
+          <h2 class="section-display-title">Estimate Your Build Scope</h2>
+          <p class="estimator-sub">Select a build category and scope tier to preview typical turnaround and deliverables with Aswin Ram.</p>
+        </div>
+
+        <div class="estimator-box">
+
+          <div class="calc-row-step">
+            <label class="calc-step-label">01 // SELECT BUILD TYPE</label>
+            <div class="calc-chips-grid">
+              <button class="calc-chip active" data-type="ecommerce">
+                <span class="chip-main">E-Commerce Platform</span>
+                <span class="chip-meta">Next.js / Supabase / Razorpay</span>
+              </button>
+              <button class="calc-chip" data-type="portfolio">
+                <span class="chip-main">Studio / Portfolio Site</span>
+                <span class="chip-meta">Next.js / Tailwind / Motion</span>
+              </button>
+              <button class="calc-chip" data-type="college">
+                <span class="chip-main">Admin &amp; Inventory Panel</span>
+                <span class="chip-meta">Products / Offers / Orders</span>
+              </button>
+              <button class="calc-chip" data-type="ai">
+                <span class="chip-main">Custom Full-Stack App</span>
+                <span class="chip-meta">Auth / Database / Emails</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="calc-row-step">
+            <label class="calc-step-label">02 // SELECT VELOCITY &amp; SCOPE TIER</label>
+            <div class="calc-tiers-grid">
+              <label class="calc-tier-card active">
+                <input type="radio" name="scopeTier" value="mvp" checked>
+                <div class="tier-inner">
+                  <span class="tier-title">Rapid Launch / Prototype</span>
+                  <p class="tier-desc">Responsive Next.js frontend, clean Tailwind styling, core pages, and live Vercel deployment.</p>
+                  <span class="tier-badge">⚡ Fast Turnaround</span>
+                </div>
+              </label>
+              <label class="calc-tier-card">
+                <input type="radio" name="scopeTier" value="production">
+                <div class="tier-inner">
+                  <span class="tier-title">Full-Stack Production</span>
+                  <p class="tier-desc">Complete frontend &amp; backend, Supabase database, custom admin dashboard, and email workflows.</p>
+                  <span class="tier-badge">🚀 Production Ready</span>
+                </div>
+              </label>
+              <label class="calc-tier-card">
+                <input type="radio" name="scopeTier" value="bespoke">
+                <div class="tier-inner">
+                  <span class="tier-title">Complete Commerce Suite</span>
+                  <p class="tier-desc">End-to-end storefront, Razorpay payments, stock &amp; offer management, and automated order emails.</p>
+                  <span class="tier-badge">✦ End-to-End Build</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Dynamic Output Banner -->
+          <div class="calc-summary-banner">
+            <div class="summary-info">
+              <span class="summary-tag">ESTIMATED SPRINT TURNAROUND</span>
+              <div class="summary-time" id="estDaysOutput">10 - 14 Business Days</div>
+              <p class="summary-deliverables" id="estDeliverablesOutput">
+                Includes: Clean GitHub Source Code + Live Deployment + Architecture Blueprint + 30-Day Guarantee.
+              </p>
+            </div>
+            <div class="summary-action">
+              <button class="pill-btn cta-large" id="btnInitSprint">
+                <span>Initialize Sprint</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 8: DIRECT DISPATCH TRANSMISSION & FOOTER
+         ====================================================================== -->
+    <section class="section-dispatch" id="contact">
+      <div class="content-wrapper">
+
+        <div class="dispatch-header">
+          <span class="section-eyebrow">CONTACT ASWIN RAM</span>
+          <h2 class="section-display-title">Let's Build Something Real</h2>
+          <p class="dispatch-sub">
+            Looking for a full-stack developer to build a live e-commerce store, custom admin dashboard, or responsive web application? Reach out directly below.
+          </p>
+        </div>
+
+        <form class="dispatch-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="clientName">YOUR NAME</label>
+              <input type="text" id="clientName" name="name" placeholder="e.g. Karthik R." required>
+            </div>
+            <div class="form-field">
+              <label for="clientEmail">CONTACT EMAIL</label>
+              <input type="email" id="clientEmail" name="email" placeholder="you@domain.com" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="projectVertical">PROJECT TYPE</label>
+              <select id="projectVertical" name="category" required>
+                <option value="ecommerce">E-Commerce Platform</option>
+                <option value="portfolio">Business / Studio Website</option>
+                <option value="college">Custom Admin &amp; Inventory Panel</option>
+                <option value="ai">Custom Full-Stack Web App</option>
+                <option value="fullstack">Next.js + Supabase MVP</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="projectTimeline">TARGET TIMELINE</label>
+              <select id="projectTimeline" name="timeline">
+                <option value="urgent">Urgent (&lt; 7 Days)</option>
+                <option value="standard" selected>Standard (2 - 3 Weeks)</option>
+                <option value="relaxed">Flexible (1+ Month)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="projectBrief">PROJECT DETAILS &amp; REQUIREMENTS</label>
+            <textarea id="projectBrief" name="brief" rows="4"
+              placeholder="Share your website or product idea, required features (payments, admin dashboard, etc.)..."
+              required></textarea>
+          </div>
+
+          <div class="form-actions-row">
+            <div class="nda-badge">
+              <span class="shield-glyph">🛡</span>
+              <span>Direct 1-on-1 Development by Aswin Ram</span>
+            </div>
+            <button type="submit" class="pill-btn submit-btn" id="submitFormBtn">
+              <span>Send Message</span>
+              <span class="arrow">✦</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Direct Email & Phone Bar -->
+        <div class="direct-email-bar">
+          <span class="email-intro">PREFER DIRECT CONTACT?</span>
+          <button class="footer-email-link copy-email-btn" data-email="aswinramks77@gmail.com">
+            aswinramks77@gmail.com
+          </button>
+          <a href="tel:+919952240817" class="footer-phone-link">
+            +91 9952240817
+          </a>
+          <a href="https://aswinram.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-phone-link">
+            Game Design Portfolio — aswinram.vercel.app ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MINIMALIST EDGE-TO-EDGE FOOTER -->
+  <footer class="site-footer">
+    <div class="content-wrapper footer-inner">
+      <div class="footer-left">
+        <span class="footer-copy">© 2026 Aswin Ram. All Rights Reserved.</span>
+        <span class="footer-tag">Full-Stack Developer • Next.js, React, Supabase, Razorpay &amp; Unity (C#).</span>
+      </div>
+      <div class="footer-center">
+        <svg class="footer-brand-logo" width="36" height="24" viewBox="0 0 34 24" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 20L12 4L20 20M7.5 14H16.5M22 20V4H27.5C30 4 31.5 5.6 31.5 8C31.5 10.4 30 12 27.5 12H22M27.5 12L31.5 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="footer-right">
+        <button class="back-to-top-btn" id="backToTop" aria-label="Back to Top">
+          <span>Top</span>
+          <span class="arrow-up">↑</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BLUEPRINT INSPECTION MODAL -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal-window">
+      <button class="modal-close-btn" id="modalClose" aria-label="Close dialog">&times;</button>
+      <div class="modal-content" id="modalDynamicContent">
+        <!-- Injected dynamically via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-notice" id="toastNotice" role="alert" aria-live="assertive">
+    <span class="toast-icon">✓</span>
+    <span class="toast-msg">Email copied to clipboard!</span>
+  </div>
+
+  <!-- Lenis Smooth Scrolling Library -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- GSAP & ScrollTrigger Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- 3D NeuralKinetics Cybernetic Hands Bundle (Three.js) -->
+  <script src="assets/js/hand-scene.bundle.js"></script>
+
+  <!-- Main Application Script -->
+  <script src="app.js"></script>
+</body>
+
+</html>

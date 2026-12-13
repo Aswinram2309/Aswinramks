@@ -1,0 +1,24 @@
+# Dependencies & build/deploy artifacts
+node_modules/
+.vercel
+.DS_Store
+Thumbs.db
+
+# Reference & scratch media in project root
+/*.mp4
+/*.zip
+/*.jpg
+/*.png
+video_frames/
+hand refrance/
+
+# Unused legacy 2D cutout assets (replaced by Three.js WebGL & real project images)
+assets/images/layer-*
+assets/images/hero-*
+assets/images/creation-*
+assets/images/human-arm.png
+assets/images/robot-arm.png
+assets/images/ai-and-human.jpg
+assets/images/asset-*.jpg
+assets/images/card-ecommerce.jpg
+assets/images/card-portfolio.jpg
